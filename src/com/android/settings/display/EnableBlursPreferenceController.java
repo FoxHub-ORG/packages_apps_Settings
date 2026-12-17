@@ -42,7 +42,7 @@ public class EnableBlursPreferenceController extends TogglePreferenceController 
     @Override
     public boolean isChecked() {
         return Settings.Global.getInt(mContext.getContentResolver(),
-                Settings.Global.DISABLE_WINDOW_BLURS, 1) == 0;
+                Settings.Global.DISABLE_WINDOW_BLURS, 0) == 0;
     }
 
     @Override

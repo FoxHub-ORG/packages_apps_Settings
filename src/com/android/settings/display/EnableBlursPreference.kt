@@ -73,10 +73,10 @@ class EnableBlursPreference :
             get() = globalStore
 
         override fun <T : Any> getDefaultValue(key: String, valueType: Class<T>): T? =
-            false as T
+            true as T
 
         override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
-            val disableBlurs = globalStore.getInt(key) ?: 1
+            val disableBlurs = globalStore.getInt(key) ?: 0
             return (disableBlurs == 0) as T
         }
 
