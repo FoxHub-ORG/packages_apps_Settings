@@ -74,8 +74,8 @@
       <string name="default_user">User</string>
 
     <!-- Infinity Suite -->
-     <string name="infinity_suite_dash_title">Infinity Suite</string>
-     <string name="infinity_suite_summary">Personalize your device further</string>
+     <string name="infinity_suite_dash_title">Fluidity</string>
+     <string name="infinity_suite_summary">Quick Settings, gestures and appearance</string>
 
     <!-- Doze on double tap -->
     <string name="double_tap_title">Double tap</string>

@@ -100,16 +100,24 @@ public class TopLevelWallpaperPreferenceController extends BasePreferenceControl
     @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
         if (getPreferenceKey().equals(preference.getKey())) {
+            new com.android.settings.core.SubSettingLauncher(preference.getContext())
+                    .setDestination(com.infinity.suite.fragments.Wallpaper.class.getName())
+                    .setTitleText(getTitle())
+                    .setSourceMetricsCategory(android.app.settings.SettingsEnums.DASHBOARD_SUMMARY)
+                    .launch();
+            return true;
+        }
+        return super.handlePreferenceTreeClick(preference);
+    }
+
+    public void launchPicker(Context context) {
             final Intent intent = new Intent().setComponent(
                     getComponentName()).putExtra(mWallpaperLaunchExtra, LAUNCHED_SETTINGS);
             if (areStylesAvailable() && !ActivityEmbeddingUtils.isEmbeddingActivityEnabled(
                     mContext)) {
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             }
-            preference.getContext().startActivity(intent);
-            return true;
-        }
-        return super.handlePreferenceTreeClick(preference);
+            context.startActivity(intent);
     }
 
     /** Returns whether Styles & Wallpaper is enabled and available. */

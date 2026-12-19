@@ -29,6 +29,7 @@ import com.android.settingslib.widget.SettingsThemeHelper;
 /** Helper for homepage preference to manage layout. */
 public class HomepagePreferenceLayoutHelper {
 
+    private final Preference mPreference;
     private View mIcon;
     private View mText;
     private View mAlertFrame;
@@ -47,6 +48,7 @@ public class HomepagePreferenceLayoutHelper {
     }
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
+        mPreference = preference;
         preference.setLayoutResource(
                 preference.getContext().getResources().getConfiguration().smallestScreenWidthDp >= 600
                         || SettingsThemeHelper.isExpressiveTheme(preference.getContext())
@@ -112,6 +114,32 @@ public class HomepagePreferenceLayoutHelper {
         mAlertUnnumbered = holder.findViewById(R.id.alert_unnumbered);
         mAlertNumberedFrame = holder.findViewById(R.id.alert_numbered_frame);
         mAlertNumberText = (TextView) holder.findViewById(R.id.alert_number_fg);
+        if (holder.itemView.getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+            android.widget.ImageView icon = (android.widget.ImageView)
+                    holder.findViewById(android.R.id.icon);
+            if (icon != null) {
+                int color = switch (String.valueOf(mPreference.getKey())) {
+                    case "top_level_network", "top_level_connected_devices" -> 0xff187bea;
+                    case "top_level_notifications", "top_level_emergency" -> 0xffdf3c50;
+                    case "top_level_infinity_suite", "top_level_priority_modes" -> 0xff8052db;
+                    case "top_level_wallpaper", "top_level_location" -> 0xff008d9b;
+                    case "top_level_display", "top_level_apps" -> 0xffe27820;
+                    case "top_level_sound" -> 0xffdf407b;
+                    case "top_level_battery", "top_level_privacy",
+                            "top_level_safety_center", "top_level_security" -> 0xff179864;
+                    case "top_level_accessibility", "top_level_accounts" -> 0xff4264d8;
+                    default -> 0xff66768e;
+                };
+                float density = icon.getResources().getDisplayMetrics().density;
+                android.graphics.drawable.GradientDrawable tile =
+                        new android.graphics.drawable.GradientDrawable();
+                tile.setColor(color);
+                tile.setCornerRadius(9 * density);
+                icon.setBackground(tile);
+                icon.setImageTintList(android.content.res.ColorStateList.valueOf(
+                        android.graphics.Color.WHITE));
+            }
+        }
         setIconVisible(mIconVisible);
         setIconPaddingStart(mIconPaddingStart);
         setTextPaddingStart(mTextPaddingStart);

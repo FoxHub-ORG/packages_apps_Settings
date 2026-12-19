@@ -1,0 +1,14 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?android:attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_activated="true" android:drawable="@drawable/fluid_sidebar_selected"/>
+            <item android:state_selected="true" android:drawable="@drawable/fluid_sidebar_selected"/>
+            <item>
+                <shape>
+                    <solid android:color="@color/settingslib_materialColorSurfaceContainerLowest"/>
+                    <corners android:radius="10dp"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

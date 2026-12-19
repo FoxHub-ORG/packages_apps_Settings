@@ -30,19 +30,6 @@
              settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:order="-135"
-        android:key="top_level_lab_category"
-        android:layout="@layout/settingslib_expressive_untitled_preference_category">
-        <com.android.settings.widget.HomepagePreference
-            android:key="top_level_infinity_suite"
-            android:title="@string/infinity_suite_dash_title"
-            android:summary="@string/infinity_suite_summary"
-            android:icon="@drawable/ic_settings_infinity"
-            android:order="-10"
-            android:fragment="com.infinity.suite.InfinitySuite"/>
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
-
-    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-130"
         android:key="top_level_connectivity_category">
         <com.android.settings.widget.HomepagePreference
@@ -88,6 +75,14 @@
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_infinity_suite"
+            android:title="@string/infinity_suite_dash_title"
+            android:summary="@string/infinity_suite_summary"
+            android:icon="@drawable/ic_settings_infinity"
+            android:order="-49"
+            android:fragment="com.infinity.suite.InfinitySuite"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.applications.AppDashboardFragment"
