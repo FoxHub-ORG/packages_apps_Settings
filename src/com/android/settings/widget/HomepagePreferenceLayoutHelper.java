@@ -48,7 +48,8 @@ public class HomepagePreferenceLayoutHelper {
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
         preference.setLayoutResource(
-                SettingsThemeHelper.isExpressiveTheme(preference.getContext())
+                preference.getContext().getResources().getConfiguration().smallestScreenWidthDp >= 600
+                        || SettingsThemeHelper.isExpressiveTheme(preference.getContext())
                         ? R.layout.homepage_preference_expressive
                         : R.layout.homepage_preference);
     }

@@ -116,6 +116,18 @@ public class MyDeviceInfoFragment extends DashboardFragment
     @Override
     public void onStart() {
         super.onStart();
+        PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null || screen.findPreference("fluid_about_header") != null) return;
+        LayoutPreference header = new LayoutPreference(requireContext(), R.layout.fluid_about_header);
+        header.setKey("fluid_about_header");
+        header.setOrder(-1000);
+        header.setSelectable(false);
+        android.widget.TextView device = header.findViewById(R.id.fluid_device_version);
+        device.setText(getString(R.string.fluid_about_device_version,
+                android.os.Build.MODEL, android.os.Build.VERSION.RELEASE));
+        android.widget.TextView version = header.findViewById(R.id.fluid_build_number);
+        version.setText(android.os.Build.DISPLAY);
+        screen.addPreference(header);
     }
 
     @Override
