@@ -77,7 +77,7 @@
       <string name="default_user">Пользователь</string>
 
     <!-- Infinity Suite -->
-     <string name="infinity_suite_dash_title">Infinity Suite</string>
+     <string name="infinity_suite_dash_title">Fluidity</string>
      <string name="infinity_suite_summary">Дополнительная персонализация вашего устройства</string>
 
     <string name="gms_services_title">Сервисы Google</string>
